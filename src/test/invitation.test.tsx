@@ -28,12 +28,20 @@ function fillReply() {
 }
 
 describe("original invitation polish", () => {
+  it("can skip the LINE exchange and focus the invitation title", () => {
+    render(<Index />);
+    fireEvent.click(screen.getByRole("button", { name: en.open }));
+    fireEvent.click(screen.getByRole("button", { name: "Skip to invitation" }));
+    expect(screen.getByRole("heading", { name: "Anthon & Melisa" })).toHaveFocus();
+  });
   it("keeps the original sections behind the opening and switches language without losing a draft", async () => {
     const view = render(<Index />);
     expect(screen.queryByRole("main")).not.toBeInTheDocument();
     fireEvent.click(screen.getByRole("button", { name: en.open }));
     await screen.findByRole("main");
-    expect(document.querySelectorAll("main > section")).toHaveLength(13);
+    expect(document.querySelectorAll("main > section")).toHaveLength(12);
+    expect(document.querySelector("#gifts")).not.toBeInTheDocument();
+    expect(document.querySelector('a[href="#gifts"]')).not.toBeInTheDocument();
     fillReply();
     fireEvent.click(screen.getByRole("button", { name: "Bahasa Indonesia" }));
     expect(document.documentElement.lang).toBe("id");
@@ -50,6 +58,7 @@ describe("original invitation polish", () => {
     render(<Index />);
     fireEvent.click(screen.getByRole("button", { name: en.open }));
     await screen.findByRole("main");
+    fireEvent.click(screen.getByRole("button", { name: en.skipIntro }));
     expect(screen.getAllByText("November 20, 2027").length).toBeGreaterThanOrEqual(2);
     expect(screen.getByText("10:00")).toBeInTheDocument();
     expect(screen.getByText("12:00")).toBeInTheDocument();

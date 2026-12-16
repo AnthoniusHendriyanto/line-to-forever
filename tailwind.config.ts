@@ -64,8 +64,8 @@ export default {
         },
       },
       fontFamily: {
-        serif: ["Playfair Display", "serif"],
-        sans: ["Inter", "sans-serif"],
+        serif: ["Newsreader", "Georgia", "serif"],
+        sans: ["Karla", "system-ui", "sans-serif"],
       },
       borderRadius: {
         lg: "var(--radius)",

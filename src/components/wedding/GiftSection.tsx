@@ -1,9 +1,8 @@
 import { useState } from "react";
+import { motion, useReducedMotion } from "framer-motion";
 import { useScrollAnimation } from "@/hooks/useScrollAnimation";
-import { Copy, Check, CreditCard, Wallet, ShoppingBag, Gift, Mail, User } from "lucide-react";
+import { Copy, Check, CreditCard, Wallet, Gift, Mail, User } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
-import { motion } from "framer-motion";
 import {
   Dialog,
   DialogContent,
@@ -25,7 +24,6 @@ interface WishlistItem {
   category: string;
   price: string;
   image_url: string;
-  marketplace_url: string;
   is_claimed: boolean;
 }
 
@@ -51,7 +49,6 @@ const wishlistItems: WishlistItem[] = [
     category: "Featured Fund",
     price: "Custom",
     image_url: "https://images.unsplash.com/photo-1499856871958-5b9627545d1a?auto=format&fit=crop&q=80&w=800",
-    marketplace_url: "#",
     is_claimed: false,
   },
   {
@@ -60,7 +57,6 @@ const wishlistItems: WishlistItem[] = [
     category: "Kitchen",
     price: "IDR 24.5M",
     image_url: "https://images.unsplash.com/photo-1517668808822-9ebb02f2a0e6?auto=format&fit=crop&q=80&w=800",
-    marketplace_url: "#",
     is_claimed: false,
   },
   {
@@ -69,7 +65,6 @@ const wishlistItems: WishlistItem[] = [
     category: "Audio",
     price: "IDR 8.5M",
     image_url: "https://images.unsplash.com/photo-1545454675-3531b543be5d?auto=format&fit=crop&q=80&w=800",
-    marketplace_url: "#",
     is_claimed: true,
   },
   {
@@ -78,7 +73,6 @@ const wishlistItems: WishlistItem[] = [
     category: "Beauty",
     price: "IDR 9.5M",
     image_url: "https://images.unsplash.com/photo-1620331311520-246422ff83cb?auto=format&fit=crop&q=80&w=800",
-    marketplace_url: "#",
     is_claimed: false,
   },
   {
@@ -87,7 +81,6 @@ const wishlistItems: WishlistItem[] = [
     category: "Home",
     price: "IDR 16.5M",
     image_url: "https://images.unsplash.com/photo-1589923188900-85dae023342b?auto=format&fit=crop&q=80&w=800",
-    marketplace_url: "#",
     is_claimed: false,
   },
 ];
@@ -95,6 +88,7 @@ const wishlistItems: WishlistItem[] = [
 const GiftSection = () => {
   const { ref, isVisible } = useScrollAnimation();
   const { t, language } = useInvitationLanguage();
+  const reduceMotion = useReducedMotion();
   const [copied, setCopied] = useState<number | null>(null);
   const [claimingItem, setClaimingItem] = useState<WishlistItem | null>(null);
   const [claimName, setClaimName] = useState("");
@@ -116,174 +110,168 @@ const GiftSection = () => {
       await navigator.clipboard.writeText(text);
       setCopied(index);
       setTimeout(() => setCopied(null), 2000);
-    } catch { toast.error(t.copyError); }
+    } catch {
+      toast.error(t.copyError);
+    }
   };
 
   return (
-    <section className="min-h-screen py-24 px-6 overflow-hidden bg-gradient-to-b from-transparent to-primary/5">
-      <div 
-        ref={ref} 
-        className={`max-w-md mx-auto scroll-fade-in ${isVisible ? "visible" : ""}`}
-      >
-        <div className="text-center mb-16 relative">
-          <motion.div 
-            initial={{ opacity: 0, scale: 0.9 }}
-            animate={isVisible ? { opacity: 1, scale: 1 } : {}}
-            transition={{ duration: 0.8 }}
-          >
-            <Badge variant="outline" className="text-primary border-primary/20 mb-4 px-4 py-1 tracking-[0.3em] font-sans-body text-[10px] uppercase bg-white/50 backdrop-blur-sm">
-              {t.giftEyebrow}
-            </Badge>
-            <h2 className="text-4xl font-serif text-foreground mb-4 font-light italic">{t.giftTitle}</h2>
-            <div className="h-px w-12 bg-primary/30 mx-auto mb-6" />
-            <p className="text-muted-foreground text-sm font-sans-body px-8 leading-relaxed italic">
-              “{t.giftIntro}”
-            </p>
-          </motion.div>
+    <section id="gifts" className="px-5">
+      <div ref={ref} className={`max-w-sm mx-auto scroll-fade-in ${isVisible ? "visible" : ""}`}>
+        <div className="text-center mb-8">
+          <h2 className="text-3xl font-serif text-foreground mb-3">{t.giftTitle}</h2>
+          <div className="h-px w-10 bg-primary/50 mx-auto mb-4" />
+          <p className="text-muted-foreground text-sm font-sans-body leading-relaxed">
+            {t.giftIntro}
+          </p>
         </div>
 
-        {/* Bento Grid Gallery */}
-        <div className="gift-grid grid grid-cols-2 gap-4 mb-20 auto-rows-[160px]">
+        {/* Editorial Registry Grid */}
+        <div className="gift-grid grid grid-cols-2 gap-3.5 mb-12">
           {wishlistItems.map((item, idx) => {
             const isHoneymoon = item.id === "1";
+            const displayTitle = item.title === "Honeymoon in Paris" ? t.honeymoon : item.title;
+            const displayCategory = t.giftCategories[item.category] ?? item.category;
+            const displayPrice = item.price === "Custom" ? t.customAmount : item.price;
+
             return (
-              <motion.div 
+              <motion.article
                 key={item.id}
-                initial={{ opacity: 0, y: 20 }}
-                animate={isVisible ? { opacity: 1, y: 0 } : {}}
-                transition={{ delay: idx * 0.1, duration: 0.6 }}
-                className={`group relative bg-card rounded-3xl overflow-hidden border border-border/50 hover:shadow-xl transition-all duration-500 
-                  ${isHoneymoon ? "col-span-2 row-span-2" : "col-span-1 row-span-1"}`}
+                initial={reduceMotion ? false : { opacity: 0, y: 14 }}
+                animate={isVisible ? { opacity: 1, y: 0 } : undefined}
+                transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1], delay: reduceMotion ? 0 : idx * 0.06 }}
+                whileHover={reduceMotion ? undefined : { y: -3 }}
+                className={`group bg-card rounded-xl overflow-hidden border border-border flex flex-col shadow-[0_4px_16px_hsl(28_18%_14%/0.04)] transition-shadow hover:shadow-[0_10px_24px_hsl(28_18%_14%/0.08)] ${
+                  isHoneymoon ? "col-span-2" : "col-span-1"
+                }`}
               >
-                <img 
-                  src={item.image_url} 
-                  alt={item.title}
-                  loading="lazy"
-                  className="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-110"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
-                
-                <div className="absolute inset-0 p-5 flex flex-col justify-end">
-                  <div className="flex justify-between items-end">
-                    <div>
-                      <p className="text-[10px] text-white/90 font-sans-body uppercase tracking-[0.2em] mb-1">{t.giftCategories[item.category] ?? item.category}</p>
-                      <h3 className="text-white font-serif text-lg leading-tight">{item.title === "Honeymoon in Paris" ? t.honeymoon : item.title}</h3>
-                      <p className="text-white font-mono text-xs mt-1">{item.price === "Custom" ? t.customAmount : item.price}</p>
-                    </div>
-                    
-                    {!item.is_claimed ? (
-                      <Dialog open={claimingItem?.id === item.id} onOpenChange={(open) => !open && setClaimingItem(null)}>
-                        <DialogTrigger asChild>
-                          <Button 
-                              onClick={() => setClaimingItem(item)}
-                              aria-label={`${t.giftSend}: ${item.title}`}
-                            size="icon" 
-                            className="bg-white/20 hover:bg-primary backdrop-blur-md border-none text-white rounded-full w-10 h-10 p-0 shadow-lg"
-                          >
-                            <Gift className="w-4 h-4" />
-                          </Button>
-                        </DialogTrigger>
-                        <DialogContent closeLabel={t.close} lang={language} className="wedding-invitation max-w-[calc(100vw-32px)] sm:max-w-md bg-card border-primary/20 p-8 rounded-[2rem]">
-                          <DialogHeader>
-                            <DialogTitle className="font-serif text-2xl text-center italic">{t.giftSend}</DialogTitle>
-                            <DialogDescription className="text-center font-sans-body pt-2">
-                              {t.giftClaiming} <span className="font-semibold text-primary">{item.title === "Honeymoon in Paris" ? t.honeymoon : item.title}</span>
-                            </DialogDescription>
-                          </DialogHeader>
-                          <div className="space-y-6 py-8">
-                            <div className="space-y-2">
-                              <Label htmlFor="gift-name" className="text-xs uppercase tracking-widest text-muted-foreground flex items-center gap-2">
-                                <User className="w-3 h-3" /> {t.name}
-                              </Label>
-                              <Input 
-                                id="gift-name" 
-                                value={claimName}
-                                onChange={(e) => setClaimName(e.target.value)}
-                                placeholder={t.giftNameHint}
-                                maxLength={120}
-                                className="bg-muted/50 border-none h-12 rounded-xl focus:ring-primary/20"
-                              />
-                            </div>
-                            <div className="space-y-2">
-                              <Label htmlFor="gift-email" className="text-xs uppercase tracking-widest text-muted-foreground flex items-center gap-2">
-                                <Mail className="w-3 h-3" /> {t.email}
-                              </Label>
-                              <Input 
-                                id="gift-email" 
-                                type="email"
-                                value={claimEmail}
-                                onChange={(e) => setClaimEmail(e.target.value)}
-                                placeholder={t.giftEmailHint}
-                                maxLength={254}
-                                className="bg-muted/50 border-none h-12 rounded-xl focus:ring-primary/20"
-                              />
-                            </div>
-                          </div>
-                          <DialogFooter>
-                            <Button 
-                              onClick={handleClaim}
-                              className="w-full h-12 rounded-xl bg-primary hover:bg-primary/90 text-white font-sans-body font-bold text-sm tracking-widest uppercase shadow-lg shadow-primary/20"
-                            >
-                              {t.giftConfirm}
-                            </Button>
-                          </DialogFooter>
-                        </DialogContent>
-                      </Dialog>
-                    ) : (
-                      <Badge className="bg-line-green/90 text-white text-[10px] px-3 py-1 rounded-full border-none shadow-md backdrop-blur-sm">
-                          {t.giftReserved}
-                      </Badge>
-                    )}
-                  </div>
+                <div className={`w-full overflow-hidden bg-muted ${isHoneymoon ? "aspect-[16/10]" : "aspect-[4/3]"}`}>
+                  <img
+                    src={item.image_url}
+                    alt={displayTitle}
+                    loading="lazy"
+                    decoding="async"
+                    className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                  />
                 </div>
 
-                {/* Marketplace Link (Secondary Hint) */}
-                {!item.is_claimed && item.marketplace_url !== "#" && (
-                  <a 
-                    href={item.marketplace_url}
-                    aria-label={`${t.giftView}: ${item.title}`}
-                    target="_blank" 
-                    rel="noopener noreferrer"
-                    className="absolute top-4 right-4 opacity-0 group-hover:opacity-100 transition-opacity bg-black/40 backdrop-blur-md p-2 rounded-full text-white"
-                  >
-                    <ShoppingBag className="w-3 h-3" />
-                  </a>
-                )}
-              </motion.div>
+                <div className="p-3.5 flex-1 flex flex-col justify-between gap-3">
+                  <div>
+                    <p className="text-xs text-muted-foreground font-sans-body mb-0.5">{displayCategory}</p>
+                    <h3 className="text-foreground font-serif text-base leading-snug">{displayTitle}</h3>
+                    <p className="text-primary text-xs font-sans-body font-medium tabular-nums mt-1">{displayPrice}</p>
+                  </div>
+
+                  {!item.is_claimed ? (
+                    <Dialog open={claimingItem?.id === item.id} onOpenChange={(open) => !open && setClaimingItem(null)}>
+                      <DialogTrigger asChild>
+                        <Button
+                          type="button"
+                          variant="outline"
+                          onClick={() => setClaimingItem(item)}
+                          aria-label={`${t.giftSend}: ${item.title}`}
+                          className="w-full min-h-[44px] h-auto py-2 px-3 rounded-lg border-border text-foreground hover:bg-primary hover:text-primary-foreground hover:border-primary text-xs font-sans-body font-medium gap-1.5"
+                        >
+                          <Gift className="w-3.5 h-3.5 flex-shrink-0" aria-hidden="true" />
+                          <span className="truncate">{t.giftSend}</span>
+                        </Button>
+                      </DialogTrigger>
+                      <DialogContent
+                        closeLabel={t.close}
+                        lang={language}
+                        className="wedding-invitation max-w-[calc(100vw-32px)] sm:max-w-md bg-card border-border p-6 rounded-2xl"
+                      >
+                        <DialogHeader>
+                          <DialogTitle className="font-serif text-2xl text-center">{t.giftSend}</DialogTitle>
+                          <DialogDescription className="text-center font-sans-body pt-1">
+                            {t.giftClaiming} <span className="font-semibold text-primary">{displayTitle}</span>
+                          </DialogDescription>
+                        </DialogHeader>
+                        <div className="space-y-4 py-4">
+                          <div className="space-y-1.5">
+                            <Label htmlFor="gift-name" className="text-sm font-sans-body text-foreground flex items-center gap-2">
+                              <User className="w-3.5 h-3.5 text-muted-foreground" aria-hidden="true" />
+                              <span>{t.name}</span>
+                            </Label>
+                            <Input
+                              id="gift-name"
+                              value={claimName}
+                              onChange={(e) => setClaimName(e.target.value)}
+                              placeholder={t.giftNameHint}
+                              maxLength={120}
+                              className="min-h-[44px] bg-background border-input rounded-lg"
+                            />
+                          </div>
+                          <div className="space-y-1.5">
+                            <Label htmlFor="gift-email" className="text-sm font-sans-body text-foreground flex items-center gap-2">
+                              <Mail className="w-3.5 h-3.5 text-muted-foreground" aria-hidden="true" />
+                              <span>{t.email}</span>
+                            </Label>
+                            <Input
+                              id="gift-email"
+                              type="email"
+                              value={claimEmail}
+                              onChange={(e) => setClaimEmail(e.target.value)}
+                              placeholder={t.giftEmailHint}
+                              maxLength={254}
+                              className="min-h-[44px] bg-background border-input rounded-lg"
+                            />
+                          </div>
+                        </div>
+                        <DialogFooter>
+                          <Button
+                            type="button"
+                            onClick={handleClaim}
+                            className="w-full min-h-[44px] rounded-lg bg-primary hover:opacity-90 text-primary-foreground font-sans-body font-semibold text-sm"
+                          >
+                            {t.giftConfirm}
+                          </Button>
+                        </DialogFooter>
+                      </DialogContent>
+                    </Dialog>
+                  ) : (
+                    <div className="min-h-[44px] px-3 py-2 rounded-lg bg-secondary/70 border border-border/60 flex items-center justify-center gap-1.5 text-xs font-sans-body font-medium text-line-green">
+                      <Check className="w-3.5 h-3.5 flex-shrink-0" aria-hidden="true" />
+                      <span>{t.giftReserved}</span>
+                    </div>
+                  )}
+                </div>
+              </motion.article>
             );
           })}
         </div>
 
-        {/* Traditional Gift Section */}
-        <div className="bg-card/50 backdrop-blur-sm rounded-[2.5rem] p-10 border border-border/30 text-center">
-          <Badge variant="outline" className="text-primary border-primary/10 mb-6 px-4 py-0.5 tracking-[0.2em] font-sans-body text-[9px] uppercase">
-            {t.digitalGift}
-          </Badge>
-          <h3 className="text-2xl font-serif text-foreground mb-4">{t.envelope}</h3>
-          <p className="text-muted-foreground text-xs font-sans-body mb-10 px-4 leading-relaxed italic">
-            “{t.envelopeIntro}”
-          </p>
+        {/* Envelope Fund Ledger */}
+        <div className="bg-card rounded-xl border border-border overflow-hidden shadow-[0_8px_28px_hsl(28_18%_14%/0.04)]">
+          <div className="px-6 pt-6 pb-5 text-center border-b border-border bg-secondary/30">
+            <h3 className="text-2xl font-serif text-foreground mb-2">{t.envelope}</h3>
+            <p className="text-muted-foreground text-xs font-sans-body leading-relaxed">
+              {t.envelopeIntro}
+            </p>
+          </div>
 
-          <div className="space-y-4 max-w-xs mx-auto">
+          <div className="divide-y divide-border">
             {accounts.map((acc, i) => (
-              <div key={i} className="group bg-muted/30 rounded-2xl p-4 hover:bg-muted/50 transition-all text-left">
-                <div className="flex items-center gap-4">
-                  <div className="w-10 h-10 rounded-xl bg-white flex items-center justify-center border border-primary/5">
-                    <acc.icon className="w-5 h-5 text-primary" />
-                  </div>
-                  <div className="flex-1">
-                    <p className="text-[10px] uppercase tracking-widest text-muted-foreground font-sans-body mb-0.5">{acc.title}</p>
-                    <p className="text-sm font-mono text-foreground font-bold">{acc.account}</p>
-                    <p className="text-[10px] text-muted-foreground font-sans-body">a.n. {acc.name}</p>
-                  </div>
-                  <button 
-                    onClick={() => handleCopy(acc.account, i)}
-                    aria-label={copied === i ? t.copied : `${t.copy}: ${acc.title}`}
-                    className="p-2 rounded-lg hover:bg-primary hover:text-white transition-all text-muted-foreground"
-                  >
-                    {copied === i ? <Check className="w-4 h-4" /> : <Copy className="w-4 h-4" />}
-                  </button>
+              <div key={acc.title} className="px-5 py-4 flex items-center gap-3.5 text-left">
+                <div className="w-10 h-10 rounded-lg bg-secondary/60 flex items-center justify-center flex-shrink-0">
+                  <acc.icon className="w-4 h-4 text-primary" aria-hidden="true" />
                 </div>
+                <div className="flex-1 min-w-0">
+                  <p className="text-xs text-muted-foreground font-sans-body">{acc.title}</p>
+                  <p className="text-base font-sans-body font-semibold text-foreground tabular-nums tracking-wide">
+                    {acc.account}
+                  </p>
+                  <p className="text-xs text-muted-foreground font-sans-body">a.n. {acc.name}</p>
+                </div>
+                <motion.button
+                  type="button"
+                  whileTap={reduceMotion ? undefined : { scale: 0.92 }}
+                  onClick={() => handleCopy(acc.account, i)}
+                  aria-label={copied === i ? t.copied : `${t.copy}: ${acc.title}`}
+                  className="min-h-[44px] min-w-[44px] flex items-center justify-center rounded-lg border border-border bg-background hover:bg-primary hover:text-primary-foreground hover:border-primary transition-colors text-muted-foreground"
+                >
+                  {copied === i ? <Check className="w-4 h-4" aria-hidden="true" /> : <Copy className="w-4 h-4" aria-hidden="true" />}
+                </motion.button>
               </div>
             ))}
           </div>

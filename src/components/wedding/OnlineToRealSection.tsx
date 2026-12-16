@@ -7,17 +7,16 @@ const OnlineToRealSection = () => {
   const { t } = useInvitationLanguage();
 
   return (
-    <section className="min-h-[80vh] flex flex-col items-center justify-center px-6 py-16">
+    <section className="flex flex-col items-center justify-center px-6">
       <div ref={ref} className={`w-full max-w-sm text-center scroll-fade-in ${isVisible ? "visible" : ""}`}>
-        <p className="text-xs tracking-[0.4em] uppercase text-primary mb-4 font-sans-body">
-          {t.meetingEyebrow}
-        </p>
-        <h2 className="text-2xl font-serif text-foreground mb-8">{t.meetingTitle}</h2>
+        <h2 className="text-3xl font-serif text-foreground mb-7">{t.meetingTitle}</h2>
 
-        <div className="mb-8"><PhotoAlbum photos={[{ src: "/placeholder.svg", caption: t.meetingPhoto }]} /></div>
-        <p className="text-primary text-sm mb-4 font-sans-body">{t.meetingCaption}</p>
+        <div className="mb-6">
+          <PhotoAlbum photos={[{ src: "/placeholder.svg", caption: t.meetingPhoto }]} />
+        </div>
+        <p className="text-primary text-sm font-medium mb-2 font-sans-body">{t.meetingCaption}</p>
 
-        <p className="text-muted-foreground text-sm font-sans-body italic leading-relaxed">
+        <p className="text-muted-foreground text-sm font-serif italic leading-relaxed">
           “{t.meetingQuote}”
         </p>
       </div>

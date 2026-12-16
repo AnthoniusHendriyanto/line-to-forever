@@ -7,14 +7,16 @@ const GallerySection = () => {
   const { t } = useInvitationLanguage();
 
   return (
-    <section className="min-h-[70vh] flex flex-col items-center justify-center px-4 py-16">
+    <section id="gallery" className="flex flex-col items-center justify-center px-5">
       <div ref={ref} className={`w-full scroll-fade-in ${isVisible ? "visible" : ""}`}>
-        <p className="text-xs tracking-[0.4em] uppercase text-primary mb-4 font-sans-body text-center">
-          {t.galleryEyebrow}
-        </p>
-        <h2 className="text-2xl font-serif text-foreground mb-8 text-center">{t.galleryTitle}</h2>
+        <h2 className="text-3xl font-serif text-foreground mb-7 text-center">{t.galleryTitle}</h2>
 
-        <PhotoAlbum photos={Array.from({ length: 6 }, (_, index) => ({ src: "/placeholder.svg", caption: `${index < 3 ? t.galleryPhoto : t.prewed} · ${index % 3 + 1}` }))} />
+        <PhotoAlbum
+          photos={Array.from({ length: 6 }, (_, index) => ({
+            src: "/placeholder.svg",
+            caption: `${index < 3 ? t.galleryPhoto : t.prewed} · ${(index % 3) + 1}`,
+          }))}
+        />
       </div>
     </section>
   );

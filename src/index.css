@@ -4,40 +4,43 @@
 
 @layer base {
   :root {
-    --background: 40 30% 96%;
-    --foreground: 30 10% 15%;
+    color-scheme: light;
 
-    --card: 30 30% 97%;
-    --card-foreground: 30 10% 15%;
+    --background: 42 36% 96%;
+    --foreground: 28 18% 14%;
 
-    --popover: 40 30% 96%;
-    --popover-foreground: 30 10% 15%;
+    --card: 40 32% 98%;
+    --card-foreground: 28 18% 14%;
 
-    --primary: 38 49% 61%;
-    --primary-foreground: 40 30% 96%;
+    --popover: 40 32% 98%;
+    --popover-foreground: 28 18% 14%;
 
-    --secondary: 26 62% 89%;
-    --secondary-foreground: 30 10% 25%;
+    --primary: 33 42% 33%;
+    --primary-foreground: 42 36% 97%;
 
-    --muted: 30 20% 92%;
-    --muted-foreground: 30 10% 45%;
+    --secondary: 35 30% 91%;
+    --secondary-foreground: 28 18% 18%;
 
-    --accent: 148 93% 40%;
-    --accent-foreground: 0 0% 100%;
+    --muted: 36 22% 92%;
+    --muted-foreground: 28 11% 36%;
 
-    --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 210 40% 98%;
+    --accent: 147 30% 25%;
+    --accent-foreground: 42 36% 97%;
 
-    --border: 30 20% 88%;
-    --input: 30 20% 88%;
-    --ring: 38 49% 61%;
+    --destructive: 0 70% 42%;
+    --destructive-foreground: 0 0% 98%;
 
-    --radius: 0.75rem;
+    --border: 35 20% 85%;
+    --input: 35 20% 82%;
+    --ring: 147 30% 25%;
 
-    --champagne: 38 49% 61%;
-    --blush: 26 62% 89%;
-    --ivory: 40 30% 96%;
-    --line-green: 148 93% 40%;
+    --radius: 0.625rem;
+
+    --champagne: 33 42% 33%;
+    --blush: 28 38% 89%;
+    --ivory: 42 36% 96%;
+    --line-green: 146 66% 28%;
+    --forest: 147 30% 25%;
 
     --sidebar-background: 0 0% 98%;
     --sidebar-foreground: 240 5.3% 26.1%;
@@ -48,93 +51,102 @@
     --sidebar-border: 220 13% 91%;
     --sidebar-ring: 217.2 91.2% 59.8%;
   }
-}
 
-@layer base {
   * {
     @apply border-border;
   }
 
+  html,
+  body {
+    overflow-x: clip;
+    scrollbar-color: hsl(33 22% 58%) hsl(42 30% 94%);
+  }
+
   body {
     @apply bg-background text-foreground;
-    font-family: 'Inter', sans-serif;
+    font-family: 'Karla', system-ui, sans-serif;
+    line-height: 1.6;
+    text-rendering: optimizeLegibility;
   }
 
   h1, h2, h3, h4, h5, h6 {
-    font-family: 'Playfair Display', serif;
+    font-family: 'Newsreader', Georgia, serif;
+    text-wrap: balance;
+  }
+
+  ::selection {
+    background: hsl(var(--forest));
+    color: hsl(var(--ivory));
+  }
+
+  input,
+  textarea {
+    caret-color: hsl(var(--line-green));
+  }
+
+  a {
+    text-underline-offset: 0.22em;
+    text-decoration-thickness: 1px;
   }
 }
 
 @layer utilities {
   .font-serif-display {
-    font-family: 'Playfair Display', serif;
+    font-family: 'Newsreader', Georgia, serif;
   }
 
   .font-sans-body {
-    font-family: 'Inter', sans-serif;
+    font-family: 'Karla', system-ui, sans-serif;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
   }
 }
 
-/* Scroll animations */
+/* Scroll reveal: visible by default when motion is reduced; opts into subtle entrance */
 .scroll-fade-in {
-  opacity: 0;
-  transform: translateY(30px);
-  transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+  opacity: 1;
+  transform: none;
 }
 
-.scroll-fade-in.visible {
-  opacity: 1;
-  transform: translateY(0);
+@media (prefers-reduced-motion: no-preference) {
+  .scroll-fade-in {
+    opacity: 0;
+    transform: translateY(14px);
+    transition: opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1), transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .scroll-fade-in.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 /* Chat bubble animations */
 .chat-bubble {
-  opacity: 0;
-  transform: translateY(20px);
-  transition: opacity 0.5s ease-out, transform 0.5s ease-out;
-}
-
-.chat-bubble.visible {
   opacity: 1;
-  transform: translateY(0);
+  transform: none;
 }
 
-/* Floating particles */
-@keyframes float-particle {
-  0%, 100% {
-    transform: translateY(0) translateX(0) scale(1);
+@media (prefers-reduced-motion: no-preference) {
+  .chat-bubble {
     opacity: 0;
+    transform: translateY(8px) scale(0.985);
+    transition: opacity 0.35s ease, transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
   }
-  10% {
-    opacity: 0.6;
-  }
-  50% {
-    transform: translateY(-40vh) translateX(20px) scale(0.8);
-    opacity: 0.3;
-  }
-  90% {
-    opacity: 0;
-  }
-}
 
-@keyframes pulse-soft {
-  0%, 100% { opacity: 0.4; transform: scale(1); }
-  50% { opacity: 0.8; transform: scale(1.05); }
-}
-
-@keyframes notification-bounce {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-8px); }
+  .chat-bubble.visible {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
 }
 
 /* Lock screen gradient */
 .lock-screen-bg {
-  background: linear-gradient(
-    180deg,
-    hsl(220 20% 15%) 0%,
-    hsl(240 15% 25%) 50%,
-    hsl(260 20% 18%) 100%
-  );
+  background:
+    radial-gradient(ellipse at 70% 15%, hsl(147 18% 30% / 0.65) 0%, transparent 60%),
+    linear-gradient(160deg, hsl(156 18% 17%), hsl(168 18% 12%) 75%);
 }
 
 /* Hide scrollbar */

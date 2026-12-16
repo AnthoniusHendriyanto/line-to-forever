@@ -13,19 +13,32 @@ import EventDetailsSection from "@/components/wedding/EventDetailsSection";
 import CountdownSection from "@/components/wedding/CountdownSection";
 import GallerySection from "@/components/wedding/GallerySection";
 import RsvpSection from "@/components/wedding/RsvpSection";
-import GiftSection from "@/components/wedding/GiftSection";
 import ClosingSection from "@/components/wedding/ClosingSection";
-import FloatingParticles from "@/components/wedding/FloatingParticles";
 import "@/components/wedding/invitation.css";
 
+const SUPPORTS_SCROLL_TIMELINE =
+  typeof CSS !== "undefined" && typeof CSS.supports === "function" && CSS.supports("animation-timeline", "scroll()");
+
 const Index = () => {
-  return <InvitationLanguageProvider><MotionConfig reducedMotion="user"><Invitation /></MotionConfig></InvitationLanguageProvider>;
+  return (
+    <InvitationLanguageProvider>
+      <MotionConfig reducedMotion="user">
+        <Invitation />
+      </MotionConfig>
+    </InvitationLanguageProvider>
+  );
+};
+
+const FallbackProgress = () => {
+  const { scrollYProgress } = useScroll();
+  return <motion.div className="invitation-progress" style={{ scaleX: scrollYProgress }} aria-hidden="true" />;
 };
 
 const InvitationProgress = () => {
-  // ponytail: measure only after the invitation mounts, not the empty opening screen.
-  const { scrollYProgress } = useScroll();
-  return <motion.div className="invitation-progress" style={{ scaleX: scrollYProgress }} aria-hidden="true" />;
+  if (SUPPORTS_SCROLL_TIMELINE) {
+    return <div className="invitation-progress invitation-progress--native" aria-hidden="true" />;
+  }
+  return <FallbackProgress />;
 };
 
 const Invitation = () => {
@@ -35,16 +48,17 @@ const Invitation = () => {
   const reduceMotion = useReducedMotion();
 
   return (
-    <div className="wedding-invitation bg-background min-h-screen max-w-lg mx-auto relative overflow-hidden">
-      <div className="invitation-controls"><InvitationLanguageSwitch /></div>
+    <div className="wedding-invitation bg-background min-h-screen max-w-lg mx-auto relative">
+      <div className="invitation-controls">
+        <InvitationLanguageSwitch />
+      </div>
       <AnimatePresence onExitComplete={() => mainRef.current?.focus({ preventScroll: true })}>
         {!opened && <OpeningSection key="opening" onOpen={() => setOpened(true)} />}
       </AnimatePresence>
 
       {opened && (
-        <main ref={mainRef} tabIndex={-1} aria-label={t.weddingOf}>
+        <main ref={mainRef} tabIndex={-1} aria-label={t.weddingOf} className="relative">
           {!reduceMotion && <InvitationProgress />}
-          <FloatingParticles />
           <HeroSection />
           <PandemicSection />
           <LineGroupSection />
@@ -56,9 +70,12 @@ const Invitation = () => {
           <CountdownSection />
           <GallerySection />
           <RsvpSection />
-          <GiftSection />
           <ClosingSection />
-          <div className="invitation-shortcuts"><a href="#event-details">{t.details}</a><span aria-hidden="true">·</span><a href="#rsvp">{t.rsvp}</a></div>
+          <nav className="invitation-shortcuts" aria-label={t.nav}>
+            <a href="#event-details">{t.details}</a>
+            <span aria-hidden="true">·</span>
+            <a href="#rsvp">{t.rsvp}</a>
+          </nav>
         </main>
       )}
     </div>

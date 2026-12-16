@@ -1,120 +1,800 @@
-/* A polish layer for the original narrow invitation, not a new page layout. */
+/* Editorial polish layer for the narrow mobile-first wedding invitation */
 .wedding-invitation {
-  --primary: 34 40% 34%;
-  --ring: 34 40% 34%;
-  --line-green: 146 66% 30%;
-  --muted-foreground: 30 10% 38%;
-  box-shadow: 0 0 80px hsl(30 20% 20% / .07);
+  --primary: 33 42% 33%;
+  --ring: 147 30% 25%;
+  --line-green: 146 66% 28%;
+  --muted-foreground: 28 11% 36%;
+  box-shadow: 0 2px 48px hsl(28 18% 14% / 0.07);
 }
-.wedding-invitation section[id] { scroll-margin-top: 72px; }
-.wedding-invitation main > section { min-height: auto; padding-block: 4.5rem; }
-.wedding-invitation main > section:first-of-type { min-height: 100svh; padding-block: 6rem; }
-.wedding-invitation main > section:last-of-type { min-height: 80svh; padding-bottom: 8rem; }
-.wedding-invitation main:focus { outline: none; }
-.wedding-invitation h2 { line-height: 1.35; text-wrap: balance; }
-.wedding-invitation p { text-wrap: pretty; }
-.wedding-invitation :focus-visible { outline: 2px solid hsl(var(--line-green)); outline-offset: 4px; }
-.wedding-invitation input, .wedding-invitation textarea, .wedding-invitation select { font-size: 16px; }
-.wedding-invitation input::placeholder, .wedding-invitation textarea::placeholder { color: hsl(var(--muted-foreground)); }
-.wedding-invitation button:active, .wedding-invitation a:active { transform: scale(.98); }
-.wedding-invitation button:disabled { cursor: default; }
-.invitation-controls { position: fixed; top: max(12px, env(safe-area-inset-top)); left: 50%; width: min(calc(100% - 24px), 488px); transform: translateX(-50%); display: flex; justify-content: flex-end; z-index: 60; pointer-events: none; }
-.invitation-language { display: flex; padding: 3px; border: 1px solid hsl(38 25% 80%); border-radius: 99px; background: hsl(40 30% 96% / .96); box-shadow: 0 3px 15px hsl(30 20% 20% / .06); pointer-events: auto; }
-.invitation-language button { min-height: 36px; min-width: 39px; border-radius: 99px; color: #514a40; font: 600 11px 'Inter', sans-serif; }
-.invitation-language button[aria-pressed="true"] { background: #305643; color: #fff; }
-.invitation-progress { position: fixed; top: 0; left: max(0px, calc((100vw - 512px) / 2)); width: min(100%, 512px); height: 2px; background: #4b775c; transform-origin: left; z-index: 40; }
-.invitation-shortcuts { position: fixed; bottom: max(14px, env(safe-area-inset-bottom)); left: 50%; transform: translateX(-50%); display: flex; align-items: center; gap: 14px; padding: 0 19px; border: 1px solid #d5cfc0; border-radius: 99px; background: #faf7f0f5; box-shadow: 0 4px 20px #4b432015; z-index: 30; white-space: nowrap; font: 500 11px 'Inter', sans-serif; color: #514a40; }
-.invitation-shortcuts a { display: flex; align-items: center; min-height: 44px; }
-.invitation-shortcuts span { color: #8a806c; }
-.invitation-opening.lock-screen-bg { background: radial-gradient(ellipse at 70% 15%, #49614e 0%, transparent 60%), linear-gradient(160deg, #25352e, #1b2624 75%); min-height: 100dvh; }
-.invitation-notification { box-shadow: 0 15px 40px #0c171b25, inset 0 1px 0 #ffffff20; }
-.invitation-notification > div > div:first-child { background: #06c755; }
-.invitation-hero-halo { position: absolute; width: 330px; height: 440px; border: 1px solid hsl(34 40% 34% / .1); border-radius: 50% 50% 45% 45%; left: 50%; top: 50%; transform: translate(-50%, -47%) rotate(-9deg); pointer-events: none; }
-.invitation-hero-halo::after { content: ''; position: absolute; inset: -16px 16px; border: 1px solid hsl(34 40% 34% / .06); border-radius: inherit; transform: rotate(18deg); }
-.invitation-hero-content > * { opacity: 0; }
-.invitation-hero-content.visible > * { animation: invitation-reveal .72s cubic-bezier(.22, 1, .36, 1) forwards; }
-.invitation-hero-content.visible .invitation-hero-message { animation-delay: .08s; }
-.invitation-hero-content.visible .invitation-hero-rule { animation-delay: .16s; }
-.invitation-hero-content.visible .invitation-hero-label { animation-delay: .23s; }
-.invitation-name-frame { position: relative; padding: 20px 36px; }
-.invitation-name-frame::before, .invitation-name-frame::after { content: ''; position: absolute; width: 30px; height: 30px; border-color: #9b8667; opacity: 0; }
-.invitation-name-frame::before { top: 0; left: 0; border-top: 1px solid; border-left: 1px solid; }
-.invitation-name-frame::after { right: 0; bottom: 0; border-right: 1px solid; border-bottom: 1px solid; }
-.invitation-hero-content.visible .invitation-name-frame::before, .invitation-hero-content.visible .invitation-name-frame::after { animation: invitation-frame .5s ease-out .34s forwards; }
-.invitation-hero-name, .invitation-hero-ampersand { opacity: 0; }
-.invitation-hero-content.visible .invitation-hero-name-first { animation: invitation-name .58s cubic-bezier(.22, 1, .36, 1) .38s forwards; }
-.invitation-hero-content.visible .invitation-hero-ampersand { animation: invitation-fade .4s ease-out .57s forwards; }
-.invitation-hero-content.visible .invitation-hero-name-second { animation: invitation-name .58s cubic-bezier(.22, 1, .36, 1) .64s forwards; }
-.invitation-hero-content.visible .invitation-hero-date { animation-delay: .91s; }
-.invitation-hero-note { margin-top: 14px; color: #58715c; font: italic 12px 'Playfair Display', serif; }
-.invitation-hero-content.visible .invitation-hero-note { animation-delay: 1.02s; }
-.invitation-story-link { display: inline-flex; gap: 8px; align-items: center; justify-content: center; min-height: 44px; margin-top: 28px; color: #476653; font: 400 11px 'Inter', sans-serif; }
-.invitation-hero-content.visible .invitation-story-link { animation-delay: 1.12s; }
-@keyframes invitation-reveal { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
-@keyframes invitation-name { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); } }
-@keyframes invitation-fade { from { opacity: 0; transform: scale(.88); } to { opacity: 1; transform: scale(1); } }
-@keyframes invitation-frame { from { opacity: 0; transform: scale(.86); } to { opacity: .75; transform: scale(1); } }
-.wedding-invitation .scroll-fade-in { transform: translateY(18px); transition: opacity .75s ease, transform .85s cubic-bezier(.22,1,.36,1); }
-.wedding-invitation .scroll-fade-in.visible { transform: translateY(0); }
-.invitation-chat { background: #e8eeea; box-shadow: 0 10px 30px #3b563410; }
-.invitation-chat-heading { display: flex; align-items: center; gap: 9px; margin: -16px -16px 20px; padding: 15px 16px; border-radius: 15px 15px 0 0; background: #f9fbf8; border-bottom: 1px solid #d2ddd2; color: #345340; font: 500 12px 'Inter', sans-serif; }
-.invitation-chat-heading > span:last-child { margin-left: auto; font-size: 20px; line-height: 1; }
-.invitation-chat-outgoing { color: #213a24; background: #b8e8a8; border: 1px solid #a7d197; box-shadow: 0 2px 3px #42633908; }
-.wedding-invitation .chat-bubble { transform: translateY(8px) scale(.985); transition: opacity .35s ease, transform .45s cubic-bezier(.22,1,.36,1); }
-.wedding-invitation .chat-bubble.visible { transform: translateY(0) scale(1); }
-.invitation-read { display: inline-flex; gap: 4px; align-items: center; margin: 4px 2px 0; color: #536554; font: 9px 'Inter', sans-serif; }
-.invitation-typing { position: absolute; inset: 0; display: flex; align-items: center; gap: 4px; padding-inline: 14px; }
-.invitation-typing i { width: 4px; height: 4px; border-radius: 50%; background: #547453; animation: invitation-typing .6s ease-in-out 4; }
-.invitation-typing i:nth-child(2) { animation-delay: .12s; }
-.invitation-typing i:nth-child(3) { animation-delay: .24s; }
-@keyframes invitation-typing { 0%, 100% { opacity: .4; transform: translateY(0); } 50% { opacity: 1; transform: translateY(-3px); } }
-.invitation-photo-strip { display: flex; gap: 14px; overflow-x: auto; padding: 12px 4px 14px; scroll-snap-type: x mandatory; scrollbar-width: thin; scrollbar-color: #adbaaa transparent; }
-.invitation-memory { background: #fffdf8; padding: 7px 7px 0; border: 1px solid #dfd8c9; border-radius: 4px; box-shadow: 0 4px 10px #7564440b; }
-.invitation-photo-strip .invitation-memory { flex: 0 0 78%; scroll-snap-align: center; }
-.invitation-photo-single .invitation-memory { margin-inline: 3px; }
-.invitation-photo-button { display: block; position: relative; aspect-ratio: 3/4; width: 100%; overflow: hidden; background: #e8e5db; border-radius: 2px; }
-.invitation-photo-button img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s ease; }
-.invitation-photo-button:not(:disabled):hover img { transform: scale(1.035); }
-.invitation-photo-placeholder { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; color: #6f725f; background: linear-gradient(150deg, #edeadf, #e0e6d9); font: 11px 'Inter', sans-serif; }
-.invitation-photo-overlay { position: absolute; inset: 35% 0 0; display: flex; flex-direction: column; justify-content: flex-end; padding: 25px 16px; text-align: center; color: white; background: linear-gradient(transparent, #25372ce6); }
-.invitation-memory figcaption { text-align: center; padding: 14px 5px; font: italic 13px 'Playfair Display', serif; color: #67543c; }
-.invitation-photo-hint { display: flex; align-items: center; justify-content: center; gap: 4px; margin-top: 12px; font: 10px 'Inter', sans-serif; color: #6b675b; }
-.invitation-photo-backdrop { position: fixed; inset: 0; background: #101c19ed; z-index: 70; }
-.invitation-photo-dialog { position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); width: min(calc(100% - 32px), 640px); max-height: 90dvh; z-index: 71; outline: none; color: #fff; font-family: 'Inter', sans-serif; }
-.invitation-photo-dialog > img { width: 100%; max-height: 72dvh; object-fit: contain; }
-.photo-close { position: absolute; right: 0; top: -48px; width: 44px; height: 44px; display: grid; place-items: center; background: #24352c; border-radius: 50%; }
-.photo-viewer-controls { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-top: 15px; }
-.photo-viewer-controls button { width: 44px; height: 44px; flex-shrink: 0; display: grid; place-items: center; border: 1px solid #6b8275; border-radius: 50%; }
-.photo-viewer-controls button:disabled { opacity: .4; }
-.photo-viewer-controls p { text-align: center; font-size: 12px; }
-.photo-viewer-controls small { display: block; margin-top: 6px; color: #c4d0c8; font-size: 10px; }
-.invitation-photo-dialog :focus-visible { outline: 2px solid #b8e8a8; outline-offset: 4px; }
-.wedding-invitation .shadow-xl, .wedding-invitation .shadow-lg { box-shadow: 0 8px 25px hsl(30 20% 20% / .06); }
-.invitation-closing::before { content: ''; position: absolute; width: 360px; height: 360px; border: 1px solid hsl(34 40% 34% / .08); border-radius: 50%; top: 50%; left: 50%; transform: translate(-50%, -50%); }
-.invitation-closing-content > * { opacity: 0; }
-.invitation-closing-content.visible > * { animation: invitation-reveal .72s cubic-bezier(.22, 1, .36, 1) forwards; }
-.invitation-closing-content.visible .closing-intro { animation-delay: .1s; }
-.closing-title { text-wrap: balance; }
-.invitation-closing-content.visible .closing-title { animation-delay: .25s; }
-.closing-rule { transform: scaleX(0); transform-origin: center; }
-.invitation-closing-content.visible .closing-rule { animation: invitation-rule .55s cubic-bezier(.22, 1, .36, 1) .55s forwards; }
-.invitation-closing-content.visible .closing-thanks { animation-delay: .7s; }
-.invitation-closing-content.visible .closing-signoff { animation-delay: .82s; }
-.invitation-closing-content.visible .closing-footer { animation-delay: .98s; }
-.invitation-closing-content.visible .closing-heart { animation: invitation-heart .65s cubic-bezier(.22, 1, .36, 1) forwards; }
-@keyframes invitation-rule { from { opacity: 0; transform: scaleX(0); } to { opacity: 1; transform: scaleX(1); } }
-@keyframes invitation-heart { from { opacity: 0; transform: scale(.65); } 65% { opacity: 1; transform: scale(1.1); } to { opacity: 1; transform: scale(1); } }
-@media (min-width: 640px) { .invitation-photo-strip .invitation-memory { flex-basis: 66%; } }
-@media (max-width: 380px) {
-  .wedding-invitation .gift-grid { grid-template-columns: 1fr; }
-  .wedding-invitation .gift-grid > div { grid-column: 1; }
-  .wedding-invitation .tracking-\[0\.4em\] { letter-spacing: .24em; }
+
+.wedding-invitation section[id] {
+  scroll-margin-top: 72px;
 }
-@media (prefers-reduced-motion: reduce) {
-  .wedding-invitation *, .wedding-invitation *::before, .wedding-invitation *::after,
-  .invitation-photo-dialog, .invitation-photo-backdrop {
-    animation: none !important; transition: none !important; scroll-behavior: auto !important;
+
+.wedding-invitation main > section {
+  padding-block: clamp(3.25rem, 6vw, 4.75rem);
+}
+
+.wedding-invitation main > section:first-of-type {
+  min-height: 92svh;
+  padding-block: clamp(4.5rem, 9vw, 6.5rem);
+}
+
+.wedding-invitation main > section:last-of-type {
+  min-height: 68svh;
+  padding-bottom: 7.5rem;
+}
+
+.wedding-invitation main:focus {
+  outline: none;
+}
+
+.wedding-invitation h1,
+.wedding-invitation h2,
+.wedding-invitation h3 {
+  line-height: 1.25;
+  text-wrap: balance;
+  overflow-wrap: break-word;
+}
+
+.wedding-invitation p {
+  text-wrap: pretty;
+}
+
+.wedding-invitation :focus-visible {
+  outline: 2px solid hsl(var(--line-green));
+  outline-offset: 3px;
+}
+
+.wedding-invitation input,
+.wedding-invitation textarea,
+.wedding-invitation select {
+  font-size: 1rem;
+}
+
+.wedding-invitation input::placeholder,
+.wedding-invitation textarea::placeholder {
+  color: hsl(var(--muted-foreground));
+}
+
+.wedding-invitation input:user-invalid,
+.wedding-invitation textarea:user-invalid {
+  border-color: hsl(var(--destructive));
+}
+
+.wedding-invitation button:active,
+.wedding-invitation a:active {
+  transform: scale(0.985);
+}
+
+.wedding-invitation button:disabled {
+  cursor: default;
+}
+
+/* Language pill */
+.invitation-controls {
+  position: fixed;
+  top: max(12px, env(safe-area-inset-top));
+  left: 50%;
+  width: min(calc(100% - 24px), 488px);
+  transform: translateX(-50%);
+  display: flex;
+  justify-content: flex-end;
+  z-index: 60;
+  pointer-events: none;
+}
+
+.invitation-language {
+  display: flex;
+  padding: 3px;
+  border: 1px solid hsl(35 20% 78%);
+  border-radius: 999px;
+  background: hsl(42 36% 97% / 0.96);
+  box-shadow: 0 3px 14px hsl(28 18% 14% / 0.08);
+  pointer-events: auto;
+}
+
+.invitation-language button {
+  min-height: 36px;
+  min-width: 40px;
+  border-radius: 999px;
+  color: hsl(28 14% 30%);
+  font: 600 0.75rem/1 'Karla', system-ui, sans-serif;
+  transition: background-color 150ms ease, color 150ms ease;
+}
+
+.invitation-language button[aria-pressed="true"] {
+  background: hsl(var(--forest));
+  color: hsl(var(--ivory));
+}
+
+/* Scroll progress hairline */
+.invitation-progress {
+  position: fixed;
+  top: 0;
+  left: max(0px, calc((100vw - 512px) / 2));
+  width: min(100%, 512px);
+  height: 2px;
+  background: hsl(var(--forest));
+  transform-origin: left;
+  z-index: 40;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: scroll()) {
+    @keyframes invitation-grow-progress {
+      from { transform: scaleX(0); }
+      to { transform: scaleX(1); }
+    }
+
+    .invitation-progress--native {
+      animation: invitation-grow-progress auto linear;
+      animation-timeline: scroll();
+    }
   }
-  .wedding-invitation .scroll-fade-in, .wedding-invitation .chat-bubble { opacity: 1; transform: none; }
-  .invitation-hero-content > *, .invitation-hero-name, .invitation-hero-ampersand, .invitation-name-frame::before, .invitation-name-frame::after, .invitation-closing-content > * { opacity: 1; transform: none; }
+}
+
+/* Bottom navigation shortcuts */
+.invitation-shortcuts {
+  position: fixed;
+  bottom: max(14px, env(safe-area-inset-bottom));
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0 1.25rem;
+  border: 1px solid hsl(35 20% 78%);
+  border-radius: 999px;
+  background: hsl(42 36% 97% / 0.96);
+  box-shadow: 0 4px 18px hsl(28 18% 14% / 0.1);
+  z-index: 30;
+  white-space: nowrap;
+  font: 500 0.75rem/1 'Karla', system-ui, sans-serif;
+  color: hsl(28 14% 26%);
+}
+
+.invitation-shortcuts a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  text-decoration: none;
+  transition: color 150ms ease;
+}
+
+.invitation-shortcuts a:hover {
+  color: hsl(var(--forest));
+}
+
+.invitation-shortcuts span {
+  color: hsl(35 15% 56%);
+}
+
+/* Opening lock screen */
+.invitation-opening.lock-screen-bg {
+  background:
+    radial-gradient(ellipse at 70% 15%, hsl(147 18% 30% / 0.65) 0%, transparent 60%),
+    linear-gradient(160deg, hsl(156 18% 17%), hsl(168 18% 12%) 75%);
+  min-height: 100dvh;
+}
+
+.invitation-notification {
+  box-shadow: 0 14px 36px hsl(180 28% 7% / 0.35), inset 0 1px 0 hsl(0 0% 100% / 0.16);
+}
+
+.wedding-invitation .invitation-notification:active {
+  transform: none;
+}
+
+/* Hero editorial crest & reveal */
+.line-reveal {
+  width: min(100%, 24rem);
+  min-height: 32rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: .875rem;
+  position: relative;
+}
+.line-excerpt { text-align: start; }
+.line-excerpt-title {
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+  padding-block: .875rem;
+  margin-bottom: 1rem;
+  border-bottom: 1px solid hsl(var(--border));
+  color: hsl(var(--forest));
+  font-weight: 600;
+}
+.line-excerpt small { color: hsl(var(--muted-foreground)); }
+.line-excerpt p, .line-paper {
+  width: fit-content;
+  max-width: 80%;
+  padding: .65rem 1rem;
+  border-radius: 1rem;
+  overflow-wrap: anywhere;
+}
+.line-excerpt p { margin-top: .25rem; background: hsl(var(--card)); font-size: .875rem; }
+.line-paper {
+  align-self: flex-end;
+  position: relative;
+  background: hsl(108 55% 80%);
+  color: hsl(140 34% 15%);
+  text-align: start;
+}
+.line-paper::after {
+  content: '';
+  position: absolute;
+  top: .55rem;
+  right: -.4rem;
+  border: .45rem solid transparent;
+  border-top-color: hsl(108 55% 80%);
+}
+.line-paper-open {
+  width: 100%;
+  max-width: 100%;
+  padding: 2rem 1rem;
+  text-align: center;
+  background: hsl(var(--card));
+  border-radius: .25rem;
+  box-shadow: 0 .5rem 2rem hsl(33 22% 30% / .1), inset 0 0 0 1px hsl(var(--border));
+}
+.line-paper-open::after { opacity: 0; }
+.line-skip { align-self: center; min-height: 44px; text-decoration: underline; font-size: .875rem; }
+@media (prefers-reduced-motion: no-preference) {
+  .line-excerpt { animation: invitation-reveal .35s ease-out; }
+  .line-paper { transition: background-color .6s ease, border-radius .6s ease; }
+  .line-paper-open::after { transition: opacity .18s ease .6s; }
+}
+.invitation-hero-halo {
+  position: absolute;
+  width: 320px;
+  height: 430px;
+  border: 1px solid hsl(33 42% 33% / 0.12);
+  border-radius: 50% 50% 45% 45%;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -48%) rotate(-8deg);
+  pointer-events: none;
+}
+
+.invitation-hero-halo::after {
+  content: '';
+  position: absolute;
+  inset: -14px 14px;
+  border: 1px solid hsl(33 42% 33% / 0.07);
+  border-radius: inherit;
+  transform: rotate(16deg);
+}
+
+.invitation-name-frame {
+  position: relative;
+  padding: 1.5rem 2.25rem;
+}
+
+.invitation-name-frame::before,
+.invitation-name-frame::after {
+  content: '';
+  position: absolute;
+  width: 26px;
+  height: 26px;
+  border-color: hsl(33 35% 50%);
+}
+
+.invitation-name-frame::before {
+  top: 0;
+  left: 0;
+  border-top: 1px solid;
+  border-left: 1px solid;
+}
+
+.invitation-name-frame::after {
+  right: 0;
+  bottom: 0;
+  border-right: 1px solid;
+  border-bottom: 1px solid;
+}
+
+.invitation-hero-note {
+  margin-top: 0.75rem;
+  color: hsl(147 22% 33%);
+  font: italic 0.9375rem/1.5 'Newsreader', Georgia, serif;
+}
+
+.invitation-story-link {
+  display: inline-flex;
+  gap: 0.75rem;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding-inline: 1rem;
+  padding-block: 0.5rem;
+  margin-top: 1.75rem;
+  color: hsl(147 28% 26%);
+  font: 500 0.8125rem/1 'Karla', system-ui, sans-serif;
+  text-decoration: none;
+  border-radius: 999px;
+  border: 1px solid hsl(147 20% 78%);
+  background: hsl(42 36% 97%);
+  transition: background-color 150ms ease, border-color 150ms ease;
+}
+
+.invitation-story-link:hover {
+  background: hsl(147 20% 93%);
+  border-color: hsl(147 24% 64%);
+}
+
+.wedding-invitation .invitation-story-link:active {
+  transform: none;
+}
+
+.invitation-proposal-glow {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 50% 45%, hsl(33 48% 84% / 0.32), transparent 65%);
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .invitation-story-arrow {
+    animation: invitation-arrow-bob 2.4s ease-in-out infinite;
+  }
+}
+
+@keyframes invitation-arrow-bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(3px); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .invitation-hero-content > * {
+    opacity: 0;
+  }
+
+  .invitation-hero-content.visible > * {
+    animation: invitation-reveal 0.68s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
+
+  .invitation-hero-content.visible .invitation-hero-message {
+    animation-delay: 0.08s;
+  }
+
+  .invitation-hero-content.visible .invitation-hero-rule {
+    animation-delay: 0.14s;
+  }
+
+  .invitation-hero-content.visible .invitation-hero-label {
+    animation-delay: 0.2s;
+  }
+
+  .invitation-hero-content.visible .invitation-name-frame::before,
+  .invitation-hero-content.visible .invitation-name-frame::after {
+    opacity: 0;
+    animation: invitation-frame 0.48s ease-out 0.3s forwards;
+  }
+
+  .invitation-hero-name,
+  .invitation-hero-ampersand {
+    opacity: 0;
+  }
+
+  .invitation-hero-content.visible .invitation-hero-name-first {
+    animation: invitation-name 0.54s cubic-bezier(0.16, 1, 0.3, 1) 0.34s forwards;
+  }
+
+  .invitation-hero-content.visible .invitation-hero-ampersand {
+    animation: invitation-fade 0.36s ease-out 0.5s forwards;
+  }
+
+  .invitation-hero-content.visible .invitation-hero-name-second {
+    animation: invitation-name 0.54s cubic-bezier(0.16, 1, 0.3, 1) 0.58s forwards;
+  }
+
+  .invitation-hero-content.visible .invitation-hero-date {
+    animation-delay: 0.8s;
+  }
+
+  .invitation-hero-content.visible .invitation-hero-note {
+    animation-delay: 0.9s;
+  }
+
+  .invitation-hero-content.visible .invitation-story-link {
+    animation-delay: 1s;
+  }
+
+}
+
+@keyframes invitation-reveal {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes invitation-name {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes invitation-fade {
+  from { opacity: 0; transform: scale(0.92); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes invitation-frame {
+  from { opacity: 0; transform: scale(0.9); }
+  to { opacity: 0.8; transform: scale(1); }
+}
+
+/* Continuous vertical narrative thread */
+.invitation-thread {
+  position: relative;
+}
+
+.invitation-thread::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: linear-gradient(
+    to bottom,
+    transparent,
+    hsl(33 30% 72% / 0.55) 8%,
+    hsl(33 30% 72% / 0.55) 92%,
+    transparent
+  );
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+/* LINE Chat UI */
+.invitation-chat {
+  background: hsl(144 20% 92%);
+  box-shadow: 0 6px 24px hsl(147 22% 18% / 0.07);
+}
+
+.invitation-chat-heading {
+  display: flex;
+  align-items: center;
+  gap: 0.5625rem;
+  margin: -1rem -1rem 1.25rem;
+  padding: 0.9375rem 1rem;
+  border-radius: 0.9375rem 0.9375rem 0 0;
+  background: hsl(40 32% 98%);
+  border-bottom: 1px solid hsl(144 18% 83%);
+  color: hsl(147 26% 24%);
+  font: 500 0.8125rem/1.2 'Karla', system-ui, sans-serif;
+}
+
+.invitation-chat-heading > span:last-child {
+  margin-left: auto;
+  font-size: 1.125rem;
+  line-height: 1;
+}
+
+.invitation-chat-outgoing {
+  color: hsl(140 34% 15%);
+  background: hsl(108 55% 80%);
+  border: 1px solid hsl(108 38% 70%);
+  box-shadow: 0 1px 2px hsl(140 30% 20% / 0.06);
+}
+
+.invitation-read {
+  display: inline-flex;
+  gap: 0.25rem;
+  align-items: center;
+  margin: 0.25rem 0.125rem 0;
+  color: hsl(140 14% 34%);
+  font: 500 0.6875rem/1 'Karla', system-ui, sans-serif;
+}
+
+.invitation-typing {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding-inline: 14px;
+}
+
+.invitation-typing i {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: hsl(140 20% 38%);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .invitation-typing i {
+    animation: invitation-typing 0.6s ease-in-out 4;
+  }
+  .invitation-typing i:nth-child(2) { animation-delay: 0.12s; }
+  .invitation-typing i:nth-child(3) { animation-delay: 0.24s; }
+}
+
+@keyframes invitation-typing {
+  0%, 100% { opacity: 0.4; transform: translateY(0); }
+  50% { opacity: 1; transform: translateY(-3px); }
+}
+
+/* Archival photo album */
+.invitation-photo-strip {
+  display: flex;
+  gap: 0.875rem;
+  overflow-x: auto;
+  padding: 0.75rem 0.25rem 1rem;
+  scroll-snap-type: x mandatory;
+  scrollbar-color: hsl(147 16% 64%) transparent;
+}
+
+.invitation-memory {
+  background: hsl(42 40% 98%);
+  padding: 0.5rem 0.5rem 0;
+  border: 1px solid hsl(36 22% 84%);
+  border-radius: 4px;
+  box-shadow: 0 4px 12px hsl(30 22% 20% / 0.06);
+}
+
+.invitation-photo-strip .invitation-memory {
+  flex: 0 0 78%;
+  scroll-snap-align: center;
+}
+
+.invitation-photo-single .invitation-memory {
+  margin-inline: 0.25rem;
+}
+
+.invitation-photo-button {
+  display: block;
+  position: relative;
+  aspect-ratio: 3 / 4;
+  width: 100%;
+  overflow: hidden;
+  background: hsl(40 22% 90%);
+  border-radius: 2px;
+}
+
+.invitation-photo-button img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.invitation-photo-button:not(:disabled):hover img {
+  transform: scale(1.03);
+}
+
+.invitation-photo-placeholder {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  padding: 1.5rem;
+  color: hsl(147 14% 38%);
+  background:
+    radial-gradient(circle at 50% 42%, hsl(42 32% 95%) 0%, hsl(40 20% 88%) 100%);
+  border: 1px dashed hsl(36 20% 74%);
+  margin: 0.5rem;
+  font: 500 0.75rem/1.4 'Karla', system-ui, sans-serif;
+}
+
+.invitation-photo-overlay {
+  position: absolute;
+  inset: 38% 0 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 1.5rem 1rem;
+  text-align: center;
+  color: #ffffff;
+  background: linear-gradient(transparent, hsl(152 24% 14% / 0.9));
+}
+
+.invitation-memory figcaption {
+  text-align: center;
+  padding: 0.875rem 0.5rem;
+  font: italic 0.875rem/1.4 'Newsreader', Georgia, serif;
+  color: hsl(32 28% 30%);
+}
+
+.invitation-photo-hint {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.25rem;
+  margin-top: 0.75rem;
+  font: 500 0.75rem/1.4 'Karla', system-ui, sans-serif;
+  color: hsl(28 11% 38%);
+}
+
+.invitation-photo-backdrop {
+  position: fixed;
+  inset: 0;
+  background: hsl(160 28% 8% / 0.94);
+  z-index: 70;
+}
+
+.invitation-photo-dialog {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: min(calc(100% - 24px), 640px);
+  max-height: 92dvh;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  z-index: 71;
+  outline: none;
+  color: #ffffff;
+  font-family: 'Karla', system-ui, sans-serif;
+}
+
+.photo-viewer-header {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.invitation-photo-dialog > img {
+  width: 100%;
+  max-height: 68dvh;
+  object-fit: contain;
+  border-radius: 4px;
+}
+
+.photo-close {
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  background: hsl(152 22% 18%);
+  border: 1px solid hsl(147 16% 42%);
+  border-radius: 999px;
+  color: #ffffff;
+}
+
+.photo-viewer-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding-top: 0.25rem;
+}
+
+.photo-viewer-controls button {
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border: 1px solid hsl(147 16% 52%);
+  border-radius: 999px;
+}
+
+.photo-viewer-controls button:disabled {
+  opacity: 0.4;
+}
+
+.photo-viewer-controls p {
+  text-align: center;
+  font-size: 0.875rem;
+}
+
+.photo-viewer-controls small {
+  display: block;
+  margin-top: 0.25rem;
+  color: hsl(140 16% 80%);
+  font-size: 0.75rem;
+}
+
+.invitation-photo-dialog :focus-visible {
+  outline: 2px solid hsl(108 55% 80%);
+  outline-offset: 3px;
+}
+
+/* Closing motif */
+.invitation-closing::before {
+  content: '';
+  position: absolute;
+  width: 340px;
+  height: 340px;
+  border: 1px solid hsl(33 42% 33% / 0.1);
+  border-radius: 50%;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+.closing-title {
+  text-wrap: balance;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .invitation-closing-content > * {
+    opacity: 0;
+  }
+
+  .invitation-closing-content.visible > * {
+    animation: invitation-reveal 0.68s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
+
+  .invitation-closing-content.visible .closing-intro { animation-delay: 0.08s; }
+  .invitation-closing-content.visible .closing-title { animation-delay: 0.2s; }
+
+  .closing-rule {
+    transform: scaleX(0);
+    transform-origin: center;
+  }
+
+  .invitation-closing-content.visible .closing-rule {
+    animation: invitation-rule 0.52s cubic-bezier(0.16, 1, 0.3, 1) 0.42s forwards;
+  }
+
+  .invitation-closing-content.visible .closing-thanks { animation-delay: 0.55s; }
+  .invitation-closing-content.visible .closing-signoff { animation-delay: 0.66s; }
+  .invitation-closing-content.visible .closing-footer { animation-delay: 0.78s; }
+  .invitation-closing-content.visible .closing-heart { animation: invitation-heart 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+}
+
+@keyframes invitation-rule {
+  from { opacity: 0; transform: scaleX(0); }
+  to { opacity: 1; transform: scaleX(1); }
+}
+
+@keyframes invitation-heart {
+  from { opacity: 0; transform: scale(0.75); }
+  65% { opacity: 1; transform: scale(1.06); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+@media (min-width: 640px) {
+  .invitation-photo-strip .invitation-memory {
+    flex-basis: 66%;
+  }
+}
+
+@media (max-width: 380px) {
+  .wedding-invitation .gift-grid {
+    grid-template-columns: 1fr;
+  }
+  .wedding-invitation .gift-grid > div {
+    grid-column: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wedding-invitation .scroll-fade-in,
+  .wedding-invitation .chat-bubble,
+  .invitation-hero-content > *,
+  .invitation-hero-name,
+  .invitation-hero-ampersand,
+  .invitation-closing-content > * {
+    opacity: 1;
+    transform: none;
+  }
+  .invitation-photo-button img {
+    transition: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .invitation-language,
+  .invitation-shortcuts,
+  .invitation-memory,
+  .invitation-chat {
+    border: 1px solid CanvasText;
+  }
+  .invitation-language button[aria-pressed="true"] {
+    background: Highlight;
+    color: HighlightText;
+  }
+  .wedding-invitation :focus-visible {
+    outline: 2px solid Highlight;
+  }
 }
